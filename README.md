@@ -1,0 +1,84 @@
+# Mini Mall
+
+Mini Mall 是一个用于学习与演示的微型全栈电商项目。项目采用 Next.js App Router
+模块化单体架构，后续将逐步实现商品浏览、用户认证、购物车、订单、会员等级和后台管理。
+
+> 当前状态：项目框架已初始化，尚未实现业务功能。
+
+## 技术栈
+
+| 技术 | 版本 |
+| --- | --- |
+| Node.js | 22 LTS |
+| pnpm | 11.6.0 |
+| Next.js | 16.2.9 |
+| React | 19.2.4 |
+| TypeScript | 5.9.3 |
+| Tailwind CSS | 4.3.1 |
+| Prisma | 计划使用 5.22.0 |
+| SQLite | 由 Prisma SQLite Provider 管理 |
+
+## 本地开发
+
+环境要求：
+
+- Node.js 22 LTS
+- Corepack
+
+```bash
+corepack enable
+pnpm install
+pnpm dev
+```
+
+打开 [http://localhost:3000](http://localhost:3000) 查看项目。
+
+常用命令：
+
+```bash
+pnpm dev
+pnpm lint
+pnpm typecheck
+pnpm build
+pnpm start
+```
+
+## 环境变量
+
+复制 `.env.example` 为 `.env`，并按后续开发阶段填写实际配置。不要提交 `.env`
+或本地 SQLite 数据库。
+
+## 目录结构
+
+```text
+mini-mall/
+├─ prisma/           # 后续存放 Prisma schema、迁移与 seed
+├─ public/           # 静态资源
+├─ src/
+│  ├─ app/           # Next.js 路由、布局与页面
+│  ├─ features/      # 按业务领域组织的功能模块
+│  └─ lib/           # 数据库、鉴权、金额与通用工具
+├─ .env.example      # 环境变量示例
+├─ AGENTS.md         # 多 Agent 协作规范
+└─ package.json
+```
+
+## 开发路线
+
+1. 项目框架与基础文档
+2. Prisma 数据模型与基础数据
+3. 用户注册、登录与权限控制
+4. 商品浏览、搜索和分类筛选
+5. 购物车、结算与模拟支付
+6. 订单、心悦会员等级与库存流程
+7. 后台商品、分类和订单管理
+8. 测试、体验完善与交付
+
+## 协作约定
+
+参与开发前请阅读 [AGENTS.md](./AGENTS.md)。每个阶段严格按任务范围实施，避免提前加入
+尚未确认的功能。
+
+## License
+
+[MIT](./LICENSE)
