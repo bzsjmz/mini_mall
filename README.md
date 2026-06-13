@@ -3,7 +3,7 @@
 Mini Mall 是一个用于学习与演示的微型全栈电商项目。项目采用 Next.js App Router
 模块化单体架构，后续将逐步实现商品浏览、用户认证、购物车、订单、会员等级和后台管理。
 
-> 当前状态：项目框架已初始化，尚未实现业务功能。
+> 当前状态：商品目录、公开商品 API、搜索、分类筛选与分页已经实现。
 
 ## 技术栈
 
@@ -28,6 +28,8 @@ Mini Mall 是一个用于学习与演示的微型全栈电商项目。项目采�
 ```bash
 corepack enable
 pnpm install
+pnpm db:migrate
+pnpm db:seed
 pnpm dev
 ```
 
@@ -41,12 +43,17 @@ pnpm lint
 pnpm typecheck
 pnpm build
 pnpm start
+pnpm db:generate
+pnpm db:migrate
+pnpm db:seed
 ```
 
 ## 环境变量
 
 复制 `.env.example` 为 `.env`，并按后续开发阶段填写实际配置。不要提交 `.env`
 或本地 SQLite 数据库。
+
+演示商品图片引用自 [Unsplash](https://unsplash.com/) 网络图片，运行页面时需要联网加载。
 
 ## 目录结构
 
@@ -66,9 +73,9 @@ mini-mall/
 ## 开发路线
 
 1. 项目框架与基础文档
-2. Prisma 数据模型与基础数据
+2. Prisma 数据模型与基础数据（已完成商品与分类部分）
 3. 用户注册、登录与权限控制
-4. 商品浏览、搜索和分类筛选
+4. 商品浏览、搜索和分类筛选（已完成）
 5. 购物车、结算与模拟支付
 6. 订单、心悦会员等级与库存流程
 7. 后台商品、分类和订单管理
@@ -78,6 +85,12 @@ mini-mall/
 
 参与开发前请阅读 [AGENTS.md](./AGENTS.md)。每个阶段严格按任务范围实施，避免提前加入
 尚未确认的功能。
+
+## 公开 API
+
+- `GET /api/products?search=&category=&page=`：商品列表，每页 9 条。
+- `GET /api/products/[id]`：商品详情及关联分类。
+- `GET /api/categories`：分类列表及每个分类下的已上架商品数量。
 
 ## License
 
