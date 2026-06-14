@@ -25,8 +25,8 @@ export async function SiteHeader() {
               订单
             </Link>
             {user.role === "ADMIN" && (
-              <Link href="/admin/orders" className="font-medium hover:text-orange-600">
-                管理订单
+              <Link href="/admin/products" className="font-medium hover:text-orange-600">
+                管理后台
               </Link>
             )}
             <form action={logoutAction}>

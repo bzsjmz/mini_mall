@@ -3,7 +3,7 @@
 Mini Mall 是一个用于学习与演示的微型全栈电商项目。项目采用 Next.js App Router
 模块化单体架构，后续将逐步实现商品浏览、用户认证、购物车、订单、会员等级和后台管理。
 
-> 当前状态：商品目录、公开商品 API、用户认证、购物车、结算、模拟支付、订单管理和心悦会员等级已经实现。
+> 当前状态：商品目录、公开商品 API、用户认证、购物车、结算、模拟支付、订单管理、心悦会员等级，以及后台商品、订单和分类管理已经实现。
 
 ## 技术栈
 
@@ -81,7 +81,7 @@ mini-mall/
 4. 商品浏览、搜索和分类筛选（已完成）
 5. 购物车、结算与模拟支付（已完成）
 6. 订单、心悦会员等级与库存流程（已完成）
-7. 后台商品、分类和订单管理（已完成订单管理）
+7. 后台商品、分类和订单管理（已完成）
 8. 测试、体验完善与交付
 
 ## 协作约定
@@ -108,6 +108,16 @@ mini-mall/
 - `POST /api/cart`：加入购物车。
 - `PUT /api/cart/[id]`：修改当前用户购物车项数量。
 - `DELETE /api/cart/[id]`：删除当前用户购物车项。
+
+## 后台 API
+
+以下接口均要求当前登录用户具有 `ADMIN` 角色：
+
+- `GET /api/admin/products`、`POST /api/admin/products`：查询和新增商品。
+- `PUT /api/admin/products/[id]`、`DELETE /api/admin/products/[id]`：更新和删除商品。
+- `GET /api/admin/orders`、`PUT /api/admin/orders/[id]`：查询订单和更新订单状态。
+- `GET /api/admin/categories`、`POST /api/admin/categories`：查询和新增分类。
+- `DELETE /api/admin/categories/[id]`：删除无关联商品的分类。
 
 ## License
 
