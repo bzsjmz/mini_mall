@@ -42,7 +42,7 @@ export async function getProducts(query: ProductQuery) {
   const products = await prisma.product.findMany({
     where,
     select: productSummarySelect,
-    orderBy: { createdAt: "desc" },
+    orderBy: [{ createdAt: "desc" }, { id: "desc" }],
     skip: (page - 1) * PRODUCTS_PER_PAGE,
     take: PRODUCTS_PER_PAGE,
   });

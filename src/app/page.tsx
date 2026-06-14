@@ -1,6 +1,6 @@
 import Link from "next/link";
 
-import { productQuerySchema } from "@/features/catalog/schemas";
+import { defaultProductQuery, parseProductQuery } from "@/features/catalog/schemas";
 import { ProductCard } from "@/features/catalog/product-card";
 import { getCategories, getProducts } from "@/features/catalog/service";
 
@@ -26,11 +26,12 @@ function catalogHref(
 
 export default async function Home({ searchParams }: HomeProps) {
   const rawParams = await searchParams;
-  const query = productQuerySchema.parse({
+  const parsedQuery = parseProductQuery({
     search: typeof rawParams.search === "string" ? rawParams.search : undefined,
     category: typeof rawParams.category === "string" ? rawParams.category : undefined,
     page: typeof rawParams.page === "string" ? rawParams.page : undefined,
   });
+  const query = parsedQuery.success ? parsedQuery.data : defaultProductQuery;
   const [{ products, pagination }, categories] = await Promise.all([
     getProducts(query),
     getCategories(),

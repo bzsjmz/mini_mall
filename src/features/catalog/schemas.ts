@@ -7,3 +7,13 @@ export const productQuerySchema = z.object({
 });
 
 export type ProductQuery = z.infer<typeof productQuerySchema>;
+
+export const defaultProductQuery: ProductQuery = {
+  search: "",
+  category: "",
+  page: 1,
+};
+
+export function parseProductQuery(input: unknown) {
+  return productQuerySchema.safeParse(input);
+}
