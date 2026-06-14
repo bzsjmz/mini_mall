@@ -40,7 +40,14 @@ export async function getCurrentUser() {
     },
     select: {
       user: {
-        select: { id: true, name: true, email: true, role: true },
+        select: {
+          id: true,
+          name: true,
+          email: true,
+          role: true,
+          membershipLevel: true,
+          membershipSpend: true,
+        },
       },
     },
   });

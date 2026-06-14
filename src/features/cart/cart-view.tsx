@@ -153,14 +153,12 @@ export function CartView({ initialItems }: { initialItems: CartItem[] }) {
           <span className="text-zinc-600">商品总价</span>
           <span className="text-2xl font-semibold">{formatPrice(total)}</span>
         </div>
-        <button
-          disabled
-          title="订单模块将在下一阶段实现"
-          className="mt-6 w-full rounded-full bg-zinc-950 px-5 py-3 font-semibold text-white opacity-60"
+        <Link
+          href="/checkout"
+          className="mt-6 block w-full rounded-full bg-zinc-950 px-5 py-3 text-center font-semibold text-white hover:bg-orange-600"
         >
           提交订单
-        </button>
-        <p className="mt-3 text-center text-xs text-zinc-500">订单功能将在下一阶段开放</p>
+        </Link>
       </aside>
     </div>
   );

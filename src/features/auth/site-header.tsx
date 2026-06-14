@@ -2,6 +2,7 @@ import Link from "next/link";
 
 import { logoutAction } from "./actions";
 import { getCurrentUser } from "./session";
+import { membershipLabel } from "@/features/orders/membership";
 
 export async function SiteHeader() {
   const user = await getCurrentUser();
@@ -14,10 +15,20 @@ export async function SiteHeader() {
         </Link>
         {user ? (
           <div className="flex items-center gap-4 text-sm">
-            <span className="text-zinc-600">你好，{user.name}</span>
+            <span className="text-zinc-600">
+              你好，{user.name} · {membershipLabel(user.membershipLevel)}
+            </span>
             <Link href="/cart" className="font-medium hover:text-orange-600">
               购物车
             </Link>
+            <Link href="/orders" className="font-medium hover:text-orange-600">
+              订单
+            </Link>
+            {user.role === "ADMIN" && (
+              <Link href="/admin/orders" className="font-medium hover:text-orange-600">
+                管理订单
+              </Link>
+            )}
             <form action={logoutAction}>
               <button className="font-medium text-zinc-950 hover:text-orange-600">退出登录</button>
             </form>

@@ -13,8 +13,12 @@ model User {
   email        String    @unique
   passwordHash String
   role         String    @default("CUSTOMER")
+  membershipLevel String @default("STANDARD")
+  membershipSpend Int    @default(0)
   sessions     Session[]
   cartItems    CartItem[]
+  orders       Order[]
+  membershipTransactions MembershipTransaction[]
   createdAt    DateTime  @default(now())
   updatedAt    DateTime  @updatedAt
 }
@@ -53,6 +57,7 @@ model Product {
   categoryId  String
   category    Category @relation(fields: [categoryId], references: [id])
   cartItems   CartItem[]
+  orderItems  OrderItem[]
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
 
@@ -72,4 +77,72 @@ model CartItem {
 
   @@unique([userId, productId])
   @@index([userId])
+}
+
+model Order {
+  id             String    @id @default(cuid())
+  orderNumber    String    @unique
+  userId         String
+  user           User      @relation(fields: [userId], references: [id])
+  status         String    @default("PENDING_PAYMENT")
+  subtotal       Int
+  discountRate   Int       @default(10000)
+  discountAmount Int       @default(0)
+  total          Int
+  shippingName   String
+  shippingPhone  String
+  shippingAddress String
+  expiresAt      DateTime
+  paidAt         DateTime?
+  shippedAt      DateTime?
+  completedAt    DateTime?
+  cancelledAt    DateTime?
+  items          OrderItem[]
+  payment        Payment?
+  membershipTransactions MembershipTransaction[]
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+
+  @@index([userId, createdAt])
+  @@index([status])
+  @@index([expiresAt])
+}
+
+model OrderItem {
+  id        String   @id @default(cuid())
+  orderId   String
+  order     Order    @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  productId String?
+  product   Product? @relation(fields: [productId], references: [id], onDelete: SetNull)
+  name      String
+  imageUrl  String
+  unitPrice Int
+  quantity  Int
+  subtotal  Int
+
+  @@index([orderId])
+  @@index([productId])
+}
+
+model Payment {
+  id        String   @id @default(cuid())
+  orderId   String   @unique
+  order     Order    @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  status    String   @default("SUCCEEDED")
+  amount    Int
+  paidAt    DateTime @default(now())
+}
+
+model MembershipTransaction {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id])
+  orderId   String
+  order     Order    @relation(fields: [orderId], references: [id])
+  amount    Int
+  type      String
+  createdAt DateTime @default(now())
+
+  @@index([userId, createdAt])
+  @@index([orderId])
 }
