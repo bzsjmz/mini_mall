@@ -39,15 +39,6 @@ export default async function Home({ searchParams }: HomeProps) {
 
   return (
     <main className="min-h-screen bg-[#f7f5f1] text-zinc-950">
-      <header className="border-b border-black/10 bg-[#f7f5f1]/95">
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-5">
-          <Link href="/" className="text-xl font-bold tracking-[0.18em]">
-            MINI MALL
-          </Link>
-          <span className="text-sm text-zinc-500">精选日常好物</span>
-        </div>
-      </header>
-
       <section className="mx-auto max-w-7xl px-6 py-14">
         <div className="max-w-3xl">
           <p className="text-sm font-medium tracking-[0.24em] text-orange-600">

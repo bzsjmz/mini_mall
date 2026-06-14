@@ -1,4 +1,5 @@
 import { PrismaClient } from "@prisma/client";
+import { hash } from "bcryptjs";
 
 const prisma = new PrismaClient();
 
@@ -36,6 +37,26 @@ const catalog = [
 ] as const;
 
 async function main() {
+  const adminEmail = process.env.ADMIN_EMAIL?.trim().toLowerCase();
+  const adminPassword = process.env.ADMIN_PASSWORD;
+
+  if (adminEmail && adminPassword) {
+    await prisma.user.upsert({
+      where: { email: adminEmail },
+      update: {
+        name: "Mini Mall 管理员",
+        passwordHash: await hash(adminPassword, 12),
+        role: "ADMIN",
+      },
+      create: {
+        name: "Mini Mall 管理员",
+        email: adminEmail,
+        passwordHash: await hash(adminPassword, 12),
+        role: "ADMIN",
+      },
+    });
+  }
+
   for (const category of catalog) {
     const savedCategory = await prisma.category.upsert({
       where: { slug: category.slug },
