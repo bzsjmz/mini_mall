@@ -3,6 +3,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 
 import { getProductById } from "@/features/catalog/service";
+import { getCurrentUser } from "@/features/auth/session";
+import { AddToCartButton } from "@/features/cart/add-to-cart-button";
 import { formatPrice } from "@/lib/money";
 
 type ProductDetailProps = {
@@ -11,7 +13,7 @@ type ProductDetailProps = {
 
 export default async function ProductDetail({ params }: ProductDetailProps) {
   const { id } = await params;
-  const product = await getProductById(id);
+  const [product, user] = await Promise.all([getProductById(id), getCurrentUser()]);
 
   if (!product) {
     notFound();
@@ -55,14 +57,7 @@ export default async function ProductDetail({ params }: ProductDetailProps) {
                 {product.stock > 0 ? `现货 ${product.stock} 件` : "暂时缺货"}
               </span>
             </div>
-            <button
-              type="button"
-              disabled
-              title="购物车功能将在后续阶段开放"
-              className="mt-8 rounded-full bg-zinc-950 px-6 py-4 text-base font-semibold text-white opacity-70"
-            >
-              加入购物车
-            </button>
+            <AddToCartButton productId={product.id} stock={product.stock} isLoggedIn={Boolean(user)} />
           </section>
         </div>
       </div>

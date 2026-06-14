@@ -15,6 +15,9 @@ export async function SiteHeader() {
         {user ? (
           <div className="flex items-center gap-4 text-sm">
             <span className="text-zinc-600">你好，{user.name}</span>
+            <Link href="/cart" className="font-medium hover:text-orange-600">
+              购物车
+            </Link>
             <form action={logoutAction}>
               <button className="font-medium text-zinc-950 hover:text-orange-600">退出登录</button>
             </form>
